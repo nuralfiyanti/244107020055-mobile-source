@@ -225,3 +225,91 @@ CachedNetworkImage(
 </blockquote>
 </details>
 
+<details open>
+<summary><h3>8. Praktikum Tahap 3: Verifikasi Profiling, Memory Leak & Pengujian</h3></summary>
+<br>
+<blockquote>
+
+### Audit Lifecycle, `dispose()`, dan Batas Memori Cache
+
+| Komponen | Hasil Audit & Perbaikan |
+|---|---|
+| `ChatScreen` (`lib/features/chat_screen.dart`) | `_inputController`, `_scrollController`, `_MessageBubble._controller`, `_DotsLoader._ctrl`, dan `keyController` sudah di-`dispose()`. `_StreamingTextState` diperbaiki agar memakai `Timer?` yang dibatalkan di `dispose()` sehingga tidak memicu pembaruan state setelah widget ditutup. |
+| `PushService` (`lib/messaging/push_service.dart`) | Langganan `onTokenRefresh`, `onMessage`, dan `onMessageOpenedApp` disimpan ke daftar `StreamSubscription` dan dibersihkan melalui method `dispose()`. |
+| `PushController` (`lib/providers/push_provider.dart`) | `_tokenSubscription?.cancel()` sudah terdaftar di `ref.onDispose(...)`. |
+| `NotesPage` & `LoginPage` | `_searchController`, `_emailController`, dan `_passwordController` dibersihkan di `dispose()`. |
+| `_GetResponseCacheInterceptor` (`lib/data/api_client.dart`) & `NotesRepositoryImpl` | Cache in-memory dibatasi maksimal 50 entri (`_maxEntries = 50` / `_maxCacheEntries = 50`) dan entri kedaluwarsa dihapus otomatis untuk mencegah pertumbuhan memori tanpa batas. |
+| `CachedNetworkImage` (`lib/pages/announcement_page.dart`) | Menggunakan `memCacheWidth: 600` dan `memCacheHeight: 300` agar dekode bitmap sesuai ukuran tampil. |
+
+### Panduan Profiling Flutter DevTools (`flutter run --profile`)
+
+1. Jalankan aplikasi pada emulator atau perangkat fisik dalam mode profile:
+   ```bash
+   flutter run --profile
+   ```
+2. Buka tautan **Flutter DevTools** yang tampil di terminal pada browser.
+3. **Tab Performance (Flame Chart & Frame Time):**
+   - Klik **Record**, lakukan skenario: buka daftar catatan, scroll cepat, buka detail pengumuman, kembali, dan buka Chat AI.
+   - Klik **Stop**, lalu catat jumlah frame kuning/merah (*jank*), rata-rata frame time, dan fungsi teratas pada Flame Chart.
+   - Simpan tangkapan layar sebelum optimasi ke `screenshots/before-profile.png` dan sesudah optimasi ke `screenshots/after-profile.png`.
+4. **Tab Memory (Heap Snapshot & Leak Check):**
+   - Ambil **Heap Snapshot** awal saat berada di halaman daftar (`HomePage`).
+   - Lakukan navigasi ke halaman detail (`AnnouncementPage` / `NotesPage` / `ChatScreen`) lalu kembali ke daftar sebanyak **5 kali**.
+   - Ambil **Heap Snapshot** kedua dan bandingkan jumlah instance controller/widget; pastikan tidak ada lonjakan objek yang tertahan setelah navigasi kembali.
+
+![Before Profile](screenshots/before-profile.png)
+
+![After Profile](screenshots/after-profile.png)
+
+### Hasil Pengujian (`flutter analyze` & `flutter test`)
+
+1. **Analisis Statis (`flutter analyze`)**
+   ```text
+   Analyzing 11-week-11-performance-optimization...
+   No issues found! (ran in 197.8s)
+   ```
+
+2. **Unit Test & Widget Test (`flutter test -r compact`)**
+   Seluruh **51 test** lulus (`00:40 +51: All tests passed!`), termasuk 4 pengujian baru pada `test/performance_optimization_test.dart`:
+   - `NotesRepositoryImpl` mengembalikan salinan hasil dari `_searchCache` tanpa merusak cache internal.
+   - `Dio` `_GetResponseCacheInterceptor` meng-cache respons `GET` 200 selama TTL dan melewati cache saat `skipCache: true`.
+   - `NotesPage` melakukan filter pencarian dan membersihkan `TextEditingController` saat widget dilepas.
+   - `ChatScreen` membatalkan `Timer` pada `_StreamingText` dengan bersih saat widget di-`dispose()` di tengah animasi streaming.
+
+</blockquote>
+</details>
+
+<details open>
+<summary><h3>9. Refleksi & Referensi Pendukung</h3></summary>
+<br>
+<blockquote>
+
+Dokumentasi lengkap audit dan hasil optimasi tersedia pada [docs/performance-findings.md](docs/performance-findings.md) dan [docs/performance-report.md](docs/performance-report.md).
+
+### Refleksi
+
+1. **Optimasi mana yang memberikan dampak terbesar dan mengapa?**
+   Pembatasan lingkup rebuild dan isolasi repaint pada layar interaktif (`NotesPage` dengan `ValueListenableBuilder` + `Consumer` terlokalisasi, serta `ChatScreen` dengan `select()` + `RepaintBoundary`) memberikan dampak paling terasa pada *UI Thread* dan *Raster Thread*. Sebelumnya, setiap ketikan karakter pada kolom pencarian atau perubahan status loading memicu rebuild seluruh `Scaffold`; setelah dipecah, hanya sub-widget yang relevan yang dibangun ulang dan animasi tidak memicu repaint pada area statis di sekitarnya.
+
+2. **Bagaimana memverifikasi bahwa optimasi benar-benar bekerja (bukan *placebo*)?**
+   Verifikasi dilakukan pada dua lapis:
+   - **Pengujian terukur di level kode & test:** Unit test memastikan `_GetResponseCacheInterceptor` menurunkan pemanggilan adapter jaringan dari 2 kali menjadi 1 kali dalam TTL 30 detik, `_searchCache` mengembalikan hasil cache, serta widget test memastikan tidak ada exception `Timer`/controller tertinggal saat `dispose()` dijalankan.
+   - **Profiling runtime (`flutter run --profile`):** Membandingkan Flame Chart, *frame time* (hijau `< 16 ms` vs kuning/merah), serta *Heap Snapshot* sebelum dan sesudah 5x navigasi detail–kembali pada Flutter DevTools (`screenshots/before-profile.png` dan `screenshots/after-profile.png`).
+
+3. ***Trade-off* apa yang dihadapi?**
+   - **Kompleksitas kode:** Pemecahan widget menjadi class `const` kecil (`_NotesSearchBar`, `_NoteTile`, `_AnnouncementTile`, `_HomeQuickActions`) dan penggunaan `.select()` membuat jumlah class dan baris kode sedikit bertambah dibanding menulis UI dalam satu method `build()`.
+   - **Konsumsi memori layer & kesegaran data:** Penggunaan `RepaintBoundary` menambah layer komposisi GPU per item pesan, dan cache `GET` 30 detik pada `Dio` membuat pembaruan data baru tertunda hingga TTL habis kecuali request menyertakan `extra: {'skipCache': true}`.
+
+4. **Kapan sebaiknya *optimasi premature* dihindari?**
+   Optimasi premature perlu dihindari ketika fitur belum stabil atau belum ada indikasi *bottleneck* nyata dari hasil profiling. Menambahkan banyak `RepaintBoundary`, caching kompleks, atau memecah widget secara berlebihan pada layar statis yang jarang berubah hanya menambah kompleksitas dan beban pemeliharaan tanpa manfaat performa yang berarti.
+
+### Referensi Pendukung
+- [Flutter DevTools Overview](https://docs.flutter.dev/tools/devtools/overview)
+- [Flutter UI Performance](https://docs.flutter.dev/perf/ui-performance)
+- [Flutter Performance Best Practices](https://docs.flutter.dev/perf/best-practices)
+- [cached_network_image (pub.dev)](https://pub.dev/packages/cached_network_image)
+- [Dio HTTP Client (pub.dev)](https://pub.dev/packages/dio)
+
+</blockquote>
+</details>
+
