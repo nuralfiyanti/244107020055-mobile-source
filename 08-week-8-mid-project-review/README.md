@@ -18,8 +18,8 @@
 - **Dokumentasi:** Menambahkan `docs/review-checklist.md` yang memuat perbandingan commit sebelum dan sesudah perbaikan.
 
 **Bukti (Screenshot):**
-![Bukti Praktikum 1 - 1](screenshoot/Screenshot 2026-11-08 033145.png) <br>
-![Bukti Praktikum 1 - 2](screenshoot/Screenshot 2026-11-09 125103.png) <br>
+![alt text](<screenshoot/Screenshot 2026-11-08 033145.png>) <br>
+![alt text](<screenshoot/Screenshot 2026-11-09 125103.png>) <br>
 
 </blockquote>
 </details>
@@ -33,7 +33,7 @@
 - **Peer Review:** Melakukan review PR menggunakan alur **Observasi → Dampak → Usulan**, memberi catatan *Request changes* untuk perbaikan kecil, lalu melakukan *merge* setelah perubahan sesuai.
 
 **Bukti (Screenshot):**
-![Bukti Praktikum 2](screenshoot/Screenshot 2026-11-09 125547.png)
+![alt text](<screenshoot/Screenshot 2026-11-09 125547.png>)
 
 </blockquote>
 </details>
@@ -49,8 +49,8 @@
 - **Update Checklist:** Memperbarui `review-checklist.md` dengan catatan hasil Mid Review, struktur *feature-first*, status test, dan hasil CI.
 
 **Bukti (Screenshot):**
-![Bukti Praktikum 3 - 1](screenshoot/Screenshot 2026-11-09 170453.png)
-![Bukti Praktikum 3 - 2](screenshoot/Screenshot 2026-11-09 131646.png)
+![alt text](<screenshoot/Screenshot 2026-11-09 170453.png>)
+![alt text](<screenshoot/Screenshot 2026-11-09 131646.png>)
 
 </blockquote>
 </details>
