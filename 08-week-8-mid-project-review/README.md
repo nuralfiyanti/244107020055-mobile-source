@@ -1,10 +1,53 @@
 # Jobsheet 8 Mid Project Review & Code Review
 
-**Nama:** Nur Alfiyanti <br>
-**NIM:** 244107020055 - 17 <br>
-**Kelas:** TI-3E <br>
+**Nama:** Nur Alfiyanti
+**NIM:** 244107020055 - 17
+**Kelas:** TI-3E
 
-----
+---
+
+## Ringkasan Status Paruh Semester
+
+| Aspek | Status | Keterangan / Bukti |
+|---|---|---|
+| Struktur feature-first | Terpenuhi | Pengorganisasian fitur pada proyek `07-week-7-clean-architecture` |
+| Domain layer murni Dart | Terpenuhi | Bebas dari dependensi UI/HTTP/storage langsung |
+| Analisis statis & format | Terpenuhi | `flutter analyze`, `dart format`, dan `flutter test` lolos |
+| Hygiene branch & commit | Terpenuhi | Branch `feat/notes-validation` dari `develop` dan perbaikan commit dengan `--amend` |
+| PR & peer review | Terpenuhi | Alur review dengan pola Observasi → Dampak → Usulan |
+| Evaluasi hasil review | Terpenuhi | Catatan keputusan terima/tolak pada `docs/ai-review-vs-keputusan.md` |
+| Portofolio minggu 1–7 | Terlacak | Pemetaan folder dan topik praktikum dari minggu 1 hingga minggu 7 |
+
+---
+
+## Peta Project Minggu 1–7
+
+| Minggu | Folder | Fokus Materi |
+|---|---|---|
+| 1 | `01-week-1-mobile-development-ecosystem-flutter-refresh` | Dasar ekosistem Flutter dan penyegaran bahasa/widget |
+| 2 | `02-week-2-declarative-ui-responsive-design` | Declarative UI dan tata letak responsif |
+| 3 | `03-week-3-navigation-state-management` | Navigasi antarhalaman dan pengelolaan state |
+| 4 | `04-week-4-networking-rest-api` | Konsumsi REST API dan komunikasi jaringan |
+| 5 | `05-week-5-local-storage-offline-first` | Penyimpanan lokal dan pendekatan offline-first |
+| 6 | `06-week-6-authentication-security-fcm` | Autentikasi, keamanan data, dan notifikasi |
+| 7 | `07-week-7-clean-architecture` | Restrukturisasi aplikasi dengan Clean Architecture |
+
+---
+
+## Peta Issue / PR & Review Project Minggu 7
+
+### Alur Issue & Pull Request
+- **Branch kerja:** `feat/notes-validation` dibuat dari `develop` untuk penambahan validasi judul catatan.
+- **Perbaikan riwayat commit:** Simulasi commit awal diperbaiki menjadi `fix(notes): cegah simpan judul kosong + test` beserta dokumentasi perbandingan di `docs/review-checklist.md`.
+- **Review & integrasi:** Evaluasi perubahan menggunakan pendekatan **Observasi → Dampak → Usulan**, penyesuaian catatan *request changes*, lalu penggabungan ke `develop`.
+
+### Ringkasan Project yang Direview (`07-week-7-clean-architecture`)
+- **Domain Layer:** Berisi entity dan kontrak repository serta use case yang terpisah dari detail framework.
+- **Data Layer:** Mengimplementasikan repository dan akses data/penyimpanan sesuai kontrak domain.
+- **Presentation Layer:** Mengelola tampilan halaman, widget, dan state provider yang terhubung ke domain/data.
+- **Checklist & CI:** Dilengkapi catatan review pada `docs/review-checklist.md` serta alur pengecekan otomatis CI.
+
+---
 
 ## LAPORAN PRAKTIKUM MINGGU 8
 
