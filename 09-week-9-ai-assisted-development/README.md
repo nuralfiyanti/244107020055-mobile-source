@@ -210,8 +210,6 @@ No issues found! (ran in 10.5s)
 **Gambar 1: Bukti Test & Analyze Hijau**
 *(Terminal menunjukkan `+6: All tests passed!` dan `No issues found!`)*
 ![Test & Analyze Hijau](<screenshots/Screenshot 2026-11-15 015653.png>)
-![](<screenshots/Screenshot 2026-11-15 020212.png>)
-
 
 **Gambar 2: Bukti Halaman Notes (Daftar Catatan)**
 *(UI menampilkan Search Bar dan daftar catatan)*
