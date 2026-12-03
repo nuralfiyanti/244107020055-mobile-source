@@ -210,15 +210,21 @@ No issues found! (ran in 10.5s)
 **Gambar 1: Bukti Test & Analyze Hijau**
 *(Terminal menunjukkan `+6: All tests passed!` dan `No issues found!`)*
 ![Test & Analyze Hijau](<screenshots/Screenshot 2026-11-15 015653.png>)
+![](<screenshots/Screenshot 2026-11-15 020212.png>)
+
 
 **Gambar 2: Bukti Halaman Notes (Daftar Catatan)**
 *(UI menampilkan Search Bar dan daftar catatan)*
+![](<screenshots/WhatsApp Image 2026-11-15 at 11.02.21 (1).jpeg>)
 ![UI Notes](<screenshots/WhatsApp Image 2026-11-15 at 11.02.21.jpeg>)
 
 **Gambar 3: Bukti Empty State (Pencarian Kosong)**
 *(UI menampilkan pesan kosong saat kata kunci tidak ditemukan)*
-![Empty State](<screenshots/Screenshot 2026-11-15 020212.png>)
+![Empty State](<screenshots/WhatsApp Image 2026-12-04 at 01.06.26.jpeg>)
 
 **Gambar 4: Bukti Sterilitas Layer Domain (Grep)**
 *(Terminal menunjukkan hasil perintah grep pada layer domain)*
-![Grep Steril](<screenshots/WhatsApp Image 2026-11-15 at 11.02.21 (1).jpeg>)
+![Grep Steril](<screenshots/Screenshot 2026-12-04 005226.png>)
+
+
+
