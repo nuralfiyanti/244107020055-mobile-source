@@ -257,10 +257,6 @@ CachedNetworkImage(
    - Lakukan navigasi ke halaman detail (`AnnouncementPage` / `NotesPage` / `ChatScreen`) lalu kembali ke daftar sebanyak **5 kali**.
    - Ambil **Heap Snapshot** kedua dan bandingkan jumlah instance controller/widget; pastikan tidak ada lonjakan objek yang tertahan setelah navigasi kembali.
 
-![Before Profile](screenshots/before-profile.png)
-
-![After Profile](screenshots/after-profile.png)
-
 ### Hasil Pengujian (`flutter analyze` & `flutter test`)
 
 1. **Analisis Statis (`flutter analyze`)**
