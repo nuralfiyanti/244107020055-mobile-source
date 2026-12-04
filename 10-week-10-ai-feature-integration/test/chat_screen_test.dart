@@ -157,6 +157,28 @@ void main() {
         findsOneWidget,
       );
     });
+
+    testWidgets(
+        'menyimpan API key lewat dialog tidak menimbulkan error dispose controller',
+        (tester) async {
+      final storage = _InMemoryStorage();
+      final service = AiService(storage: storage);
+      await tester.pumpWidget(buildTestApp(service));
+
+      await tester.tap(find.byTooltip('Atur API Key'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.widgetWithText(TextField, 'API Key'),
+        'dummy-api-key-test',
+      );
+      await tester.tap(find.text('Simpan'));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(await service.getApiKey(), 'dummy-api-key-test');
+      expect(find.text('API Key berhasil disimpan ✓'), findsOneWidget);
+    });
   });
 }
 
