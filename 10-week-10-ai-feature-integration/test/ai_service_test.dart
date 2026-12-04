@@ -40,6 +40,19 @@ class _FakeSecureStorage extends FlutterSecureStorage {
       _store[key] = value;
     }
   }
+
+  @override
+  Future<void> delete({
+    required String key,
+    AppleOptions? iOptions,
+    AndroidOptions? aOptions,
+    LinuxOptions? lOptions,
+    WebOptions? webOptions,
+    AppleOptions? mOptions,
+    WindowsOptions? wOptions,
+  }) async {
+    _store.remove(key);
+  }
 }
 
 http.Response _geminiOkResponse(String text) => http.Response(
@@ -232,6 +245,81 @@ void main() {
           'Maaf, layanan AI sementara tidak tersedia. '
           'Untuk informasi jadwal, hubungi akademik kampus atau cek portal mahasiswa.',
         );
+      });
+
+      test('mengirim header x-goog-api-key yang di-trim dan tidak meng-cache error',
+          () async {
+        var attempt = 0;
+        String? capturedHeaderKey;
+        final client = MockClient((req) async {
+          attempt++;
+          capturedHeaderKey = req.headers['x-goog-api-key'];
+          if (attempt == 1) {
+            return http.Response('Server Error', 500);
+          }
+          return _geminiOkResponse('Halo! Ada yang bisa dibantu?');
+        });
+        final service = AiService(storage: storage, client: client);
+        await service.saveApiKey('  dummy-key  ');
+
+        final first = await service.ask('halo');
+        expect(first, contains('Error 500'));
+        expect(capturedHeaderKey, 'dummy-key');
+        expect(service.requestCount, 0);
+
+        // Pertanyaan yang sama harus tetap memanggil API lagi karena error tidak di-cache
+        final second = await service.ask('halo');
+        expect(second, 'Halo! Ada yang bisa dibantu?');
+        expect(service.requestCount, 1);
+      });
+
+      test('mencoba model alternatif jika model utama mengembalikan 404',
+          () async {
+        final requestedUrls = <String>[];
+        final client = MockClient((req) async {
+          requestedUrls.add(req.url.toString());
+          if (req.url.toString().contains('gemini-2.5-flash')) {
+            return http.Response('Not Found', 404);
+          }
+          return _geminiOkResponse('Jawaban dari model cadangan.');
+        });
+        final service = AiService(storage: storage, client: client);
+        await service.saveApiKey('dummy-key');
+
+        final result = await service.ask('halo');
+        expect(result, 'Jawaban dari model cadangan.');
+        expect(requestedUrls.length, 2);
+        expect(requestedUrls[0], contains('gemini-2.5-flash'));
+        expect(requestedUrls[1], contains('gemini-2.0-flash'));
+      });
+
+      test(
+          'menemukan model aktif via GET /v1beta/models jika semua model statis 404',
+          () async {
+        final client = MockClient((req) async {
+          if (req.method == 'GET' && req.url.path.endsWith('/v1beta/models')) {
+            return http.Response(
+              jsonEncode({
+                'models': [
+                  {
+                    'name': 'models/gemini-3.5-flash',
+                    'supportedGenerationMethods': ['generateContent'],
+                  },
+                ],
+              }),
+              200,
+            );
+          }
+          if (req.url.toString().contains('gemini-3.5-flash')) {
+            return _geminiOkResponse('Halo dari model aktif.');
+          }
+          return http.Response('Not Found', 404);
+        });
+        final service = AiService(storage: storage, client: client);
+        await service.saveApiKey('dummy-key');
+
+        final result = await service.ask('halo');
+        expect(result, 'Halo dari model aktif.');
       });
     });
   });

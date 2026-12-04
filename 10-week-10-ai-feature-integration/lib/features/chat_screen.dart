@@ -157,54 +157,18 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final currentKey = await service.getApiKey();
     if (!mounted) return;
 
-    final keyController = TextEditingController(text: currentKey ?? '');
-
-    await showDialog<void>(
+    final saved = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Atur API Key Gemini'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Masukkan Gemini API Key Anda.\n'
-              'Key disimpan aman di perangkat dan tidak dikirim ke server kami.',
-              style: TextStyle(fontSize: 13),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: keyController,
-              obscureText: true,
-              decoration: const InputDecoration(
-                labelText: 'API Key',
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.key),
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal'),
-          ),
-          FilledButton(
-            onPressed: () async {
-              await service.saveApiKey(keyController.text.trim());
-              if (ctx.mounted) Navigator.pop(ctx);
-              if (mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('API Key berhasil disimpan ✓')),
-                );
-              }
-            },
-            child: const Text('Simpan'),
-          ),
-        ],
+      builder: (_) => _ApiKeyDialog(
+        initialKey: currentKey ?? '',
+        onSave: service.saveApiKey,
       ),
     );
-    keyController.dispose();
+    if (saved == true && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('API Key berhasil disimpan ✓')),
+      );
+    }
   }
 
   void _showErrorDialog(String message) {
@@ -292,6 +256,76 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 // ---------------------------------------------------------------------------
 // Sub-widgets
 // ---------------------------------------------------------------------------
+
+class _ApiKeyDialog extends StatefulWidget {
+  final String initialKey;
+  final Future<void> Function(String key) onSave;
+
+  const _ApiKeyDialog({
+    required this.initialKey,
+    required this.onSave,
+  });
+
+  @override
+  State<_ApiKeyDialog> createState() => _ApiKeyDialogState();
+}
+
+class _ApiKeyDialogState extends State<_ApiKeyDialog> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialKey);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Atur API Key Gemini'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Masukkan Gemini API Key Anda.\n'
+            'Key disimpan aman di perangkat dan tidak dikirim ke server kami.',
+            style: TextStyle(fontSize: 13),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _controller,
+            obscureText: true,
+            decoration: const InputDecoration(
+              labelText: 'API Key',
+              border: OutlineInputBorder(),
+              prefixIcon: Icon(Icons.key),
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: const Text('Batal'),
+        ),
+        FilledButton(
+          onPressed: () async {
+            await widget.onSave(_controller.text.trim());
+            if (context.mounted) Navigator.pop(context, true);
+          },
+          child: const Text('Simpan'),
+        ),
+      ],
+    );
+  }
+}
 
 class _SecurityBanner extends StatelessWidget {
   @override

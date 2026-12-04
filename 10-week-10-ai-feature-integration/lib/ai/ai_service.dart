@@ -15,8 +15,13 @@ class AiService {
   static const String _apiKeyStorageKey = 'ai_api_key';
   static const String _systemPrompt =
       'Kamu asisten kampus ramah, jawab dalam Bahasa Indonesia, maksimal 2 kalimat.';
-  static const String _apiBaseUrl =
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent';
+  static const List<String> _models = [
+    'gemini-2.5-flash',
+    'gemini-2.0-flash',
+    'gemini-flash-latest',
+  ];
+  static const String _apiHost =
+      'https://generativelanguage.googleapis.com/v1beta/models';
   static const int _maxRequestsPerSession = 20;
 
   static const String _fallbackResponse =
@@ -28,6 +33,9 @@ class AiService {
 
   /// Cache in-memory: normalized question → jawaban AI.
   final Map<String, String> _cache = {};
+
+  /// Model yang berhasil merespons pada sesi ini agar tidak mengulang 404.
+  String? _resolvedModel;
 
   /// Jumlah request yang sudah dikirim ke API dalam sesi ini.
   int _requestCount = 0;
@@ -41,11 +49,21 @@ class AiService {
   // ---------------------------------------------------------------------------
 
   /// Membaca API key yang tersimpan di secure storage. Null jika belum diatur.
-  Future<String?> getApiKey() async => _storage.read(key: _apiKeyStorageKey);
+  Future<String?> getApiKey() async {
+    final key = await _storage.read(key: _apiKeyStorageKey);
+    return key?.trim();
+  }
 
-  /// Menyimpan [key] ke secure storage.
-  Future<void> saveApiKey(String key) async =>
-      _storage.write(key: _apiKeyStorageKey, value: key);
+  /// Menyimpan [key] ke secure storage (di-trim) dan membersihkan cache lama.
+  Future<void> saveApiKey(String key) async {
+    final trimmed = key.trim();
+    if (trimmed.isEmpty) {
+      await _storage.delete(key: _apiKeyStorageKey);
+    } else {
+      await _storage.write(key: _apiKeyStorageKey, value: trimmed);
+    }
+    clearCache();
+  }
 
   // ---------------------------------------------------------------------------
   // Privacy validation
@@ -124,10 +142,12 @@ class AiService {
 
     // 5. POST ke Gemini API
     try {
-      final answer = await _callGeminiApi(apiKey: apiKey, question: question);
-      _cache[cacheKey] = answer;
-      _requestCount++;
-      return answer;
+      final result = await _callGeminiApi(apiKey: apiKey, question: question);
+      if (result.isSuccess) {
+        _cache[cacheKey] = result.text;
+        _requestCount++;
+      }
+      return result.text;
     } catch (_) {
       return _fallbackResponse;
     }
@@ -137,23 +157,105 @@ class AiService {
   // HTTP helper (dipecah agar mudah diuji secara terpisah)
   // ---------------------------------------------------------------------------
 
-  Future<String> _callGeminiApi({
+  Future<({String text, bool isSuccess})> _callGeminiApi({
     required String apiKey,
     required String question,
   }) async {
-    final uri = Uri.parse('$_apiBaseUrl?key=$apiKey');
-    final requestBody = _buildRequestBody(question);
+    final requestBody = jsonEncode(_buildRequestBody(question));
+    int lastStatusCode = 0;
 
-    final response = await _client.post(
-      uri,
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode(requestBody),
-    );
+    final candidates = _resolvedModel != null
+        ? [_resolvedModel!, ..._models.where((m) => m != _resolvedModel)]
+        : _models;
 
-    if (response.statusCode == 200) {
-      return _parseResponse(response.body);
+    for (final model in candidates) {
+      final response = await _postGenerateContent(
+        model: model,
+        apiKey: apiKey,
+        body: requestBody,
+      );
+
+      if (response.statusCode == 200) {
+        _resolvedModel = model;
+        return (text: _parseResponse(response.body), isSuccess: true);
+      }
+
+      lastStatusCode = response.statusCode;
+      if (response.statusCode != 404) {
+        break;
+      }
     }
-    return '$_fallbackResponse (Error ${response.statusCode})';
+
+    // Jika semua model statis mengembalikan 404, cari model aktif dari API key.
+    if (lastStatusCode == 404) {
+      final discovered = await _discoverAvailableModel(apiKey);
+      if (discovered != null) {
+        final response = await _postGenerateContent(
+          model: discovered,
+          apiKey: apiKey,
+          body: requestBody,
+        );
+        if (response.statusCode == 200) {
+          _resolvedModel = discovered;
+          return (text: _parseResponse(response.body), isSuccess: true);
+        }
+        lastStatusCode = response.statusCode;
+      }
+    }
+
+    return (
+      text: '$_fallbackResponse (Error $lastStatusCode)',
+      isSuccess: false,
+    );
+  }
+
+  Future<http.Response> _postGenerateContent({
+    required String model,
+    required String apiKey,
+    required String body,
+  }) {
+    final uri = Uri.parse('$_apiHost/$model:generateContent');
+    return _client.post(
+      uri,
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
+      },
+      body: body,
+    );
+  }
+
+  /// Mengambil daftar model yang didukung API key lalu memilih model flash/gemini aktif.
+  Future<String?> _discoverAvailableModel(String apiKey) async {
+    try {
+      final response = await _client.get(
+        Uri.parse(_apiHost),
+        headers: {'x-goog-api-key': apiKey},
+      );
+      if (response.statusCode != 200) return null;
+
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+      final models = data['models'] as List<dynamic>? ?? const [];
+      String? fallbackGemini;
+
+      for (final item in models) {
+        if (item is! Map<String, dynamic>) continue;
+        final rawName = item['name'] as String? ?? '';
+        final methods =
+            (item['supportedGenerationMethods'] as List<dynamic>? ?? const [])
+                .map((e) => e.toString())
+                .toList();
+        if (!methods.contains('generateContent')) continue;
+
+        final shortName = rawName.replaceFirst('models/', '');
+        if (!shortName.startsWith('gemini')) continue;
+        if (shortName.contains('flash')) return shortName;
+        fallbackGemini ??= shortName;
+      }
+      return fallbackGemini;
+    } catch (_) {
+      return null;
+    }
   }
 
   Map<String, dynamic> _buildRequestBody(String question) {
