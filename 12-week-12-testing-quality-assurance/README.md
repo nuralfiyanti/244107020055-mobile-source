@@ -111,22 +111,36 @@ Menggunakan `IntegrationTestWidgetsFlutterBinding.ensureInitialized()` untuk men
 </details>
 
 <details open>
-<summary><h3>4. Refleksi</h3></summary>
+<summary><h3>3. Ringkasan Hasil Pemeriksaan Akhir & Cakupan Kode</h3></summary>
 <br>
 <blockquote>
 
-1. **Bug yang paling mungkin terlewat tanpa pengujian:**
-  - Kesalahan penanganan error yang berubah secara diam diam menjadi daftar kosong ketika repository mengembalikan `Failure`, sehingga pengguna mengira data memang kosong padahal terjadi kegagalan sistem.
-  - Kasus tepi pada input pencarian berupa spasi berlebih atau input hanya berisi spasi yang berpotensi gagal mencocokkan judul catatan bila pembersihan string tidak diuji.
-  - Penumpukan state atau status tombol hapus (`Icons.clear`) yang tidak sinkron setelah kolom pencarian dibersihkan.
+| Pemeriksaan | Perintah | Hasil |
+|---|---|---|
+| Analisis Statis | `flutter analyze` | `No issues found!` |
+| Pengujian Unit & Widget | `flutter test -r compact` | **55 test lulus** (`All tests passed!`) |
+| Pengujian Integrasi Perangkat | `flutter test integration_test/app_test.dart -d 0O65115G28104B77` | Lulus pada perangkat RMX3938 |
+| Cakupan Kode | `flutter test --coverage` | **479 / 620 baris (77.3%)** |
 
-2. **Keseimbangan jumlah pengujian dan kecepatan eksekusi:**
-  - Sebagian besar skenario ditempatkan pada pengujian unit dan widget memakai `FakeNotesRepository` serta `ProviderScope` override sehingga seluruh 55 pengujian selesai dijalankan dalam hitungan puluhan detik tanpa ketergantungan jaringan.
-  - Pengujian integrasi pada perangkat fisik (`RMX3938`) difokuskan pada satu alur utama yang mewakili perjalanan pengguna dari awal hingga akhir agar waktu eksekusi tetap efisien.
+### Bukti Tangkapan Layar (`screenshots/`)
 
-3. **Evaluasi cakupan kode dan tindak lanjut pengujian:**
-  - Cakupan kode mencapai **479 dari 620 baris (77.3%)**, yang menunjukkan cakupan pengujian pada keseluruhan suite proyek sudah berada pada tingkat yang cukup baik untuk mendeteksi regresi perilaku utama.
-  - Sisa baris yang belum tercakup terutama berasal dari inisialisasi platform pada `main.dart`, konfigurasi rute penuh, serta cabang interaksi UI tertentu. Tindak lanjut berikutnya adalah menambah skenario pengujian widget untuk halaman lain dan jalur navigasi aplikasi.
+| Nama Berkas di `screenshots/` | Keterangan |
+|---|---|
+| `screenshots/Screenshot 2026-12-04 183113.png` | Hasil pemeriksaan analisis statis `flutter analyze` (`No issues found!`) |
+| `screenshots/Screenshot 2026-12-04 183050.png` | Hasil eksekusi `flutter test -r compact` pada sesi pengujian (`51` test lulus) |
+| `screenshots/Screenshot 2026-12-05 025642.png` | Hasil `flutter test --coverage` (`55` test lulus) serta rekap cakupan `479/620 baris = 77.3%` |
+
+<p align="center">
+  <img src="screenshots/Screenshot 2026-12-04 183113.png" alt="Hasil Analisis Statis" width="680"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/Screenshot 2026-12-04 183050.png" alt="Hasil Pengujian Unit dan Widget" width="680"/>
+</p>
+
+<p align="center">
+  <img src="screenshots/Screenshot 2026-12-05 025642.png" alt="Hasil Cakupan Kode" width="680"/>
+</p>
 
 </blockquote>
 </details>
