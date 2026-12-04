@@ -313,3 +313,38 @@ Dokumentasi lengkap audit dan hasil optimasi tersedia pada [docs/performance-fin
 </blockquote>
 </details>
 
+### Hasil Profiling Flutter DevTools (`flutter run --profile`)
+
+| Skenario / Rekaman | FPS Rata-rata | Catatan Hasil Pengamatan | File Bukti |
+|---|---|---|---|
+| **Performance — Rekaman 1** | `58 FPS (average)` | Badge jank `3`; frame merah/jingga terlihat pada beberapa frame (sekitar frame 200, 202, 229) termasuk saat pemunculan input | `screenshots/Screenshot 2026-12-04 172257.png` |
+| **Performance — Rekaman 2** | `60 FPS (average)` | Tanpa badge jank di tab Performance pada rekaman ini; batang frame berada di bawah batas *frame budget* | `screenshots/Screenshot 2026-12-04 173116.png` |
+| **Memory — Memory Chart** | - | Grafik *Memory chart* tampil stabil pada rentang `17:32:42–17:33:22` dengan penanda event; belum membandingkan dua *heap snapshot* terpisah sebelum/sesudah navigasi | `screenshots/Screenshot 2026-12-04 173339.png` |
+
+<table>
+  <tr>
+    <th>Performance Profiling — Rekaman 1</th>
+    <th>Performance Profiling — Rekaman 2</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="screenshots/Screenshot 2026-12-04 172257.png" alt="Performance Profiling Rekaman 1" width="400"/>
+    </td>
+    <td align="center">
+      <img src="screenshots/Screenshot 2026-12-04 173116.png" alt="Performance Profiling Rekaman 2" width="400"/>
+    </td>
+  </tr>
+</table>
+
+<br>
+
+<table>
+  <tr>
+    <th>Memory Profiling — Memory Chart</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="screenshots/Screenshot 2026-12-04 173339.png" alt="Memory Chart DevTools" width="520"/>
+    </td>
+  </tr>
+</table>
