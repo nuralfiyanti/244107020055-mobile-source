@@ -205,8 +205,9 @@ Berikut bukti tangkapan layar yang tersimpan pada folder `screenshots/`:
 
 | Bukti | Berkas |
 | :--- | :--- |
-| **Pull request #33 dan status checks** | ![Pull request #33 dan status checks](screenshots/pr-33-checks-passed.jpg) |
-| **Pull request #33 merged ke main** | ![Pull request #33 merged ke main](screenshots/pr-33-merged.png) |
+| **Pull request #33 dan status checks** | ![Pull request #33 dan status checks]![alt text](<screenshoot/Screenshot 2026-12-15 235024.png>)
+|
+| **Pull request #33 merged ke main** | ![Pull request #33 merged ke main]![alt text](<screenshoot/Screenshot 2026-12-16 004347.png>)|
 
 ---
 
