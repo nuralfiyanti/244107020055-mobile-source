@@ -22,15 +22,18 @@ jobs:
         working-directory: 13-week-13-cicd-automation
     steps:
       - uses: actions/checkout@v4
+
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze --fatal-infos
       - run: flutter test --coverage
       - run: flutter build apk --release
       - run: flutter build appbundle --release
+
       - uses: actions/upload-artifact@v4
         with:
           name: android-builds
@@ -39,4 +42,3 @@ jobs:
             13-week-13-cicd-automation/build/app/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 7
-
