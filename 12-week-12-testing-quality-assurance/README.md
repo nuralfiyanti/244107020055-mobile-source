@@ -97,50 +97,33 @@ Menggunakan `IntegrationTestWidgetsFlutterBinding.ensureInitialized()` untuk men
 
 ### Bukti Tangkapan Layar (`screenshots/`)
 
-| Nama Berkas di `screenshots/` | Keterangan |
-|---|---|
-| `screenshots/Screenshot 2026-12-04 183113.png` | Hasil pemeriksaan analisis statis `flutter analyze` (`No issues found!`) |
-| `screenshots/Screenshot 2026-12-04 183050.png` | Hasil eksekusi `flutter test -r compact` di terminal |
-| `screenshots/Screenshot 2026-12-05 025642.png` | Hasil `flutter test --coverage` serta rekap cakupan `479/620 baris = 77.3%` |
+<table>
+  <tr>
+    <th>Analisis Statis (`flutter analyze`)</th>
+    <th>Pengujian Unit dan Widget (`flutter test`)</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="screenshots/Screenshot 2026-12-04 183113.png" alt="Hasil Analisis Statis" width="380"/>
+    </td>
+    <td align="center">
+      <img src="screenshots/Screenshot 2026-12-04 183050.png" alt="Hasil Pengujian Unit dan Widget" width="380"/>
+    </td>
+  </tr>
+</table>
 
-![Hasil Analisis Statis](<screenshots/Screenshot 2026-12-04 183113.png>)
-![Hasil Pengujian Unit dan Widget](<screenshots/Screenshot 2026-12-04 183050.png>)
-![Hasil Cakupan Kode](<screenshots/Screenshot 2026-12-05 025642.png>)
-
-</blockquote>
-</details>
-
-<details open>
-<summary><h3>3. Ringkasan Hasil Pemeriksaan Akhir & Cakupan Kode</h3></summary>
 <br>
-<blockquote>
 
-| Pemeriksaan | Perintah | Hasil |
-|---|---|---|
-| Analisis Statis | `flutter analyze` | `No issues found!` |
-| Pengujian Unit & Widget | `flutter test -r compact` | **55 test lulus** (`All tests passed!`) |
-| Pengujian Integrasi Perangkat | `flutter test integration_test/app_test.dart -d 0O65115G28104B77` | Lulus pada perangkat RMX3938 |
-| Cakupan Kode | `flutter test --coverage` | **479 / 620 baris (77.3%)** |
-
-### Bukti Tangkapan Layar (`screenshots/`)
-
-| Nama Berkas di `screenshots/` | Keterangan |
-|---|---|
-| `screenshots/Screenshot 2026-12-04 183113.png` | Hasil pemeriksaan analisis statis `flutter analyze` (`No issues found!`) |
-| `screenshots/Screenshot 2026-12-04 183050.png` | Hasil eksekusi `flutter test -r compact` pada sesi pengujian (`51` test lulus) |
-| `screenshots/Screenshot 2026-12-05 025642.png` | Hasil `flutter test --coverage` (`55` test lulus) serta rekap cakupan `479/620 baris = 77.3%` |
-
-<p align="center">
-  <img src="screenshots/Screenshot 2026-12-04 183113.png" alt="Hasil Analisis Statis" width="680"/>
-</p>
-
-<p align="center">
-  <img src="screenshots/Screenshot 2026-12-04 183050.png" alt="Hasil Pengujian Unit dan Widget" width="680"/>
-</p>
-
-<p align="center">
-  <img src="screenshots/Screenshot 2026-12-05 025642.png" alt="Hasil Cakupan Kode" width="680"/>
-</p>
+<table>
+  <tr>
+    <th>Cakupan Kode (`flutter test --coverage`)</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="screenshots/Screenshot 2026-12-05 025642.png" alt="Hasil Cakupan Kode" width="520"/>
+    </td>
+  </tr>
+</table>
 
 </blockquote>
 </details>

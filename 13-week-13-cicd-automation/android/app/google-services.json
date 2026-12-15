@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "641680550229",
+    "project_id": "campus-notify-92e50",
+    "storage_bucket": "campus-notify-92e50.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:641680550229:android:3e1a4633b9b285fff627dc",
+        "android_client_info": {
+          "package_name": "com.example.campus_notify"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBHcuL8lkkasBITDtn3JoqyGiGZpRlvqt4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
