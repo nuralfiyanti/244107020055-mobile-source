@@ -201,12 +201,12 @@ Setelah *commit* `79af35c` masuk, `Flutter CI / test-and-build (pull_request)` d
 
 ## Hasil Pemeriksaan Akhir
 
-Simpan tangkapan layar bukti ke folder `screenshots/` di dalam `13-week-13-cicd-automation/`:
+Berikut bukti tangkapan layar yang tersimpan pada folder `screenshots/`:
 
 | Bukti | Berkas |
 | :--- | :--- |
-| **Pull request #33 dan status checks** | `screenshots/pr-33-checks-passed.png` |
-| **Artefak `android-builds`** | `screenshots/android-builds-artifact.png` |
+| **Pull request #33 dan status checks** | ![Pull request #33 dan status checks](screenshots/pr-33-checks-passed.jpg) |
+| **Pull request #33 merged ke main** | ![Pull request #33 merged ke main](screenshots/pr-33-merged.png) |
 
 ---
 
