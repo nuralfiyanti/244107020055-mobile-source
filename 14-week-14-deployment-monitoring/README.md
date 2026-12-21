@@ -99,6 +99,9 @@ Bukti tangkapan layar pada direktori `docs/screenshots/` (arsip proses pada `doc
 | Ringkasan proyek Firebase (`campus-notify`) | ![Firebase Overview](docs/screenshots/firebase-overview.png) |
 | Halaman Events Firebase Analytics | ![Analytics Event](docs/screenshots/analytics-event.png) |
 | Laporan Crashlytics (`1.0.0 - 1.0.0`: 1 crash dan 1 nonfatal) | ![Crashlytics Report](docs/screenshots/crashlytics-report.png) |
+| Halaman `Debug FCM` pada perangkat `RMX3938` | ![Device Debug FCM](docs/screenshots/device-debug-fcm.jpg) |
+| *SnackBar* `Event beta_feedback_sent terkirim` di perangkat | ![Device Analytics SnackBar](docs/screenshots/device-analytics-snackbar.jpg) |
+| *SnackBar* `Non-fatal error tercatat di Crashlytics` di perangkat | ![Device Crashlytics SnackBar](docs/screenshots/device-crashlytics-snackbar.jpg) |
 
 ---
 
