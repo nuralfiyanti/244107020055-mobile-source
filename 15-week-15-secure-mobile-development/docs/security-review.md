@@ -13,8 +13,8 @@
 
 | ID | Kategori / OWASP | Lokasi | Deskripsi Temuan | Status Sebelum | Status Sesudah & Tindakan |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| **SEC-001** | M7 / M8 — Signing Config Rilis | `android/app/build.gradle.kts` | *Build type* `release` langsung memakai `signingConfigs.getByName("debug")`. | Terbuka (Tinggi) | **Dimitigasi sebagian:** Pembacaan `key.properties` ditambahkan (`signingConfigs.create("release")`) dengan *fallback* aman ke `debug` jika `key.properties` belum tersedia; `key.properties` dan `*.jks`/`*.keystore` tetap terabaikan `.gitignore`. |
-| **SEC-002** | M8 / M9 — Android Backup & Cleartext | `android/app/src/main/AndroidManifest.xml` | Atribut `android:allowBackup="false"` dan `android:usesCleartextTraffic="false"` belum ditetapkan. | Terbuka (Sedang) | **Selesai:** Menambahkan `android:allowBackup="false"` dan `android:usesCleartextTraffic="false"` pada `<application>`. |
+| **SEC-001** | M8 / M9 — Android Backup & Cleartext | `android/app/src/main/AndroidManifest.xml` | Atribut `android:allowBackup="false"` dan `android:usesCleartextTraffic="false"` belum ditetapkan. | Terbuka (Sedang) | **Selesai:** Menambahkan `android:allowBackup="false"` dan `android:usesCleartextTraffic="false"` pada `<application>`. |
+| **SEC-002** | M7 / M8 — Signing Config Rilis | `android/app/build.gradle.kts` | *Build type* `release` langsung memakai `signingConfigs.getByName("debug")`. | Terbuka (Tinggi) | **Terbuka / Fallback Debug:** Pembacaan `key.properties` ditambahkan (`signingConfigs.create("release")`) dengan *fallback* aman ke `debug` jika `key.properties` belum tersedia; hasil `apksigner` pada `app-release.apk` (`49.3MB`) masih `CN=Android Debug` (SHA-256: `7a4e8de335c4b2fd359748ce8b1964f140845ca9e85fec05ede35e94017f8948`, SHA-1: `5fbf13eb47b78d65435806e42e88cb72a1bd0054`). `key.properties` dan `*.jks`/`*.keystore` tetap terabaikan `.gitignore`. |
 | **SEC-003** | M5 — Keamanan Jaringan | `lib/data/api_client.dart` | Klien HTTP `Dio` belum menerapkan *certificate pinning* untuk endpoint produksi. | Terbuka (Sedang) | **Terjadwal:** HTTPS wajib ditegakkan di manifest; *certificate pinning* dijadwalkan saat domain API produksi aktif. |
 | **SEC-004** | M6 / M9 — Logging Token & Payload | `lib/messaging/push_service.dart`, `lib/main.dart` | `debugPrint('[FCM] data=${message.data}')` dan token berpotensi mencetak ke log. | Terbuka (Sedang) | **Selesai:** Membungkus `debugPrint` pada `push_service.dart` dan `main.dart` di dalam `if (kDebugMode)` serta mempertahankan `maskToken()`. |
 | **SEC-005** | M3 — Validasi Deep Link & Rute | `lib/messaging/push_service.dart`, `lib/main.dart` | Rute notifikasi hanya memeriksa awalan `/`. | Terbuka (Sedang) | **Dimitigasi:** Validasi dasar awalan `/` tetap aktif dan dijaga oleh unit test `AppRoutes.fromFcmData`; *allowlist* penuh dicatat di risk register. |
@@ -39,13 +39,15 @@ Untuk distribusi produksi di luar uji beta internal:
 
 ## 3. Hasil Pemeriksaan Kondisi Awal & Regresi
 
-| Pemeriksaan | Kondisi Awal (Step 2) | Sesudah Perbaikan (Step 3) |
+| Pemeriksaan | Kondisi Awal (Step 2) | Sesudah Perbaikan & Verifikasi Akhir |
 | :--- | :--- | :--- |
-| `flutter analyze --fatal-infos` | `No issues found!` (`7.0s`) | `No issues found!` (`4.9s`) |
-| `flutter test -r compact` | `55 test lulus` (`All tests passed!`) | `55 test lulus` (`All tests passed!`) |
-| `AndroidManifest.xml` | Tanpa `allowBackup` / `usesCleartextTraffic` | `android:allowBackup="false"`, `android:usesCleartextTraffic="false"` |
-| `build.gradle.kts` | Langsung `signingConfigs.getByName("debug")` | Membaca `key.properties` jika ada, fallback aman ke `debug` |
-| `debugPrint` FCM | Tanpa guard `kDebugMode` | Dibungkus `if (kDebugMode)` pada `push_service.dart` & `main.dart` |
+| `flutter analyze --fatal-infos` | `No issues found!` (`7.0s`) | `No issues found!` (log: [analyze-test.txt](../screenshots/analyze-test.txt)) |
+| `flutter test -r compact` | `55 test lulus` (`All tests passed!`) | `+55: All tests passed!` (log: [analyze-test.txt](../screenshots/analyze-test.txt)) |
+| `AndroidManifest.xml` (`SEC-001`) | Tanpa `allowBackup` / `usesCleartextTraffic` | `android:allowBackup="false"`, `android:usesCleartextTraffic="false"` |
+| `build.gradle.kts` (`SEC-002`) | Langsung `signingConfigs.getByName("debug")` | **Terbuka / Fallback Debug** (`key.properties` didukung, APK lokal memakai `CN=Android Debug` per [apksigner-debug.txt](../screenshots/apksigner-debug.txt)) |
+| `debugPrint` FCM (`SEC-004`) | Tanpa guard `kDebugMode` | Dibungkus `if (kDebugMode)` pada `push_service.dart` & `main.dart` |
+| Obfuscation & Split Symbols | Belum diuji | `flutter build apk --release --obfuscate --split-debug-info=build\symbols` menghasilkan `app-release.apk` (`49.3MB`) + `app.android-arm.symbols`, `app.android-arm64.symbols`, `app.android-x64.symbols` (log: [symbols-dir.txt](../screenshots/symbols-dir.txt)) |
+| Status `.gitignore` | Terabaikan | Terverifikasi pada [git-check-ignore.txt](../screenshots/git-check-ignore.txt) |
 
 ---
 

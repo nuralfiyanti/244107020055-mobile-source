@@ -65,10 +65,11 @@ Pada `lib/messaging/push_service.dart` dan `lib/main.dart`, pemanggilan `debugPr
 
 ## Praktikum 6 — Hardening Build Rilis (`minify`/`shrink` & Obfuscation)
 
-Untuk persiapan distribusi produksi ke Play Store, dokumentasi di [docs/security-review.md](docs/security-review.md) mencatat langkah pengaktifan `isMinifyEnabled = true` & `isShrinkResources = true` pada `buildTypes.release` serta kompilasi dengan:
+Untuk persiapan distribusi produksi ke Play Store, dokumentasi di [docs/security-review.md](docs/security-review.md) mencatat langkah pengaktifan `isMinifyEnabled = true` & `isShrinkResources = true` pada `buildTypes.release` serta kompilasi dengan `--obfuscate --split-debug-info=build\symbols`. Pada verifikasi lokal telah dijalankan:
 ```bash
-flutter build appbundle --release --obfuscate --split-debug-info=build/symbols
+flutter build apk --release --obfuscate --split-debug-info=build\symbols
 ```
+Perintah tersebut menghasilkan `build\app\outputs\flutter-apk\app-release.apk` (`49.3MB` / `51704737` byte) beserta berkas simbol `app.android-arm.symbols`, `app.android-arm64.symbols`, dan `app.android-x64.symbols` di `build\symbols` (terabaikan oleh `.gitignore`).
 
 ## Praktikum 7 — AI Challenge & Verifikasi Regresi
 
@@ -80,16 +81,22 @@ Evaluasi fitur AI (`AiService` & `ChatScreen`) mengidentifikasi potensi *false p
 
 | Pemeriksaan | Perintah / Target | Hasil Nyata |
 | :--- | :--- | :--- |
-| Analisis statis | `flutter analyze --fatal-infos` | `No issues found!` (`4.9s`) |
-| Pengujian unit & widget | `flutter test -r compact` | `55 test lulus` (`All tests passed!`) |
-| Status `.gitignore` | `git check-ignore -v` | `build/`, `.dart_tool/`, `.gradle/`, `local.properties`, `key.properties`, `*.jks`, `*.keystore` terabaikan |
-| Build APK / `apksigner` / `adb dumpsys` | `15-week-15-secure-mobile-development` | Belum dijalankan pada folder Minggu 15 (APK rilis Minggu 15 belum di-build dan tidak ada perangkat terhubung saat pemeriksaan `adb devices`) |
+| Analisis statis | `flutter analyze --fatal-infos` | `No issues found!` |
+| Pengujian unit & widget | `flutter test -r compact` | `+55: All tests passed!` |
+| Status `.gitignore` | `git check-ignore -v` | `build/`, `.dart_tool/`, `.gradle/`, `android/local.properties`, `android/key.properties`, `android/app/upload-keystore.jks`, `android/app/release.keystore` terabaikan |
+| Build APK & Obfuscation | `flutter build apk --release --obfuscate --split-debug-info=build\symbols` | `build\app\outputs\flutter-apk\app-release.apk` (`49.3MB`) + `app.android-arm.symbols`, `app.android-arm64.symbols`, `app.android-x64.symbols` |
+| Verifikasi Tanda Tangan APK | `java -jar "D:\Android\sdk\build-tools\35.0.0\lib\apksigner.jar" verify --verbose --print-certs build\app\outputs\flutter-apk\app-release.apk` | `Verifies`, v2 = `true`, `Signer #1` = `C=US, O=Android, CN=Android Debug`, SHA-256 = `7a4e8de335c4b2fd359748ce8b1964f140845ca9e85fec05ede35e94017f8948`, SHA-1 = `5fbf13eb47b78d65435806e42e88cb72a1bd0054` |
+| Status `SEC-002` (Release Signing) | Evaluasi sertifikat `apksigner` | **Terbuka / Fallback Debug** (memakai `CN=Android Debug` karena `key.properties` produksi belum tersedia di lingkungan lokal) |
 
-### Bukti Tangkapan Layar (`screenshots/`)
+### Bukti Pengujian & Log (`screenshots/`)
 
 | Nama Berkas di `screenshots/` | Keterangan |
 | :--- | :--- |
-| `.gitkeep` | Penanda direktori; saat ini belum ada berkas gambar tangkapan layar yang disimpan di `screenshots/` |
+| [analyze-test.txt](screenshots/analyze-test.txt) | Log nyata `flutter analyze --fatal-infos` (`No issues found!`) dan `flutter test -r compact` (`+55: All tests passed!`) |
+| [git-check-ignore.txt](screenshots/git-check-ignore.txt) | Log nyata `git check-ignore -v` untuk folder build dan berkas rahasia/keystore |
+| [symbols-dir.txt](screenshots/symbols-dir.txt) | Daftar berkas hasil `build\symbols` (`app.android-arm.symbols`, `app.android-arm64.symbols`, `app.android-x64.symbols`) dan `app-release.apk` |
+| [apksigner-debug.txt](screenshots/apksigner-debug.txt) | Output `apksigner.jar verify --verbose --print-certs` yang menunjukkan `Verifies`, v2 = `true`, dan sertifikat `CN=Android Debug` |
+| `.gitkeep` | Penanda direktori `screenshots/` |
 
 ---
 
@@ -97,7 +104,7 @@ Evaluasi fitur AI (`AiService` & `ChatScreen`) mengidentifikasi potensi *false p
 
 * **Ringkasan Temuan (`SEC-001` s.d. `SEC-009`):** Seluruh status sebelum dan sesudah perbaikan terdokumentasi di [docs/security-review.md](docs/security-review.md).
 * **Risiko yang Masih Perlu Ditangani & Risiko Sisa:**
-  * `RSK-01` (`SEC-001`): Menyiapkan `key.properties` dan *keystore* produksi di lingkungan rilis/CI Secrets sebelum publikasi.
+  * `RSK-01` (`SEC-002`): Status **Terbuka / Fallback Debug** — menyiapkan `key.properties` dan *keystore* produksi di lingkungan rilis/CI Secrets sebelum publikasi.
   * `RSK-03` (`SEC-003`): Menerapkan *certificate pinning* pada `Dio` saat domain backend produksi aktif.
   * `RSK-05` (`SEC-006`): Meningkatkan normalisasi regex privasi AI untuk angka berpemisah spasi/tanda hubung.
   * `RSK-06` (`SEC-007`): Membatasi akses `DebugPage` (`/debug`) agar hanya aktif di `kDebugMode` sebelum rilis Play Store.
@@ -124,3 +131,4 @@ Evaluasi fitur AI (`AiService` & `ChatScreen`) mengidentifikasi potensi *false p
 * [Flutter Security Best Practices](https://docs.flutter.dev/security)
 * [Android App Signing Documentation](https://developer.android.com/studio/publish/app-signing)
 * [Firebase Security & App Check](https://firebase.google.com/docs/app-check)
+

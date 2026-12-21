@@ -1,0 +1,10 @@
+﻿
+Mode   LastWriteTime            Length Name                     
+----   -------------            ------ ----                     
+-a---- 12/21/2026 10:22:38 AM  2532416 app.android-arm.symbols  
+-a---- 12/21/2026 10:22:38 AM  2959264 app.android-arm64.symbols
+-a---- 12/21/2026 10:22:38 AM  2959808 app.android-x64.symbols  
+-a---- 12/21/2026 10:30:47 AM 51704737 app-release.apk          
+
+
+

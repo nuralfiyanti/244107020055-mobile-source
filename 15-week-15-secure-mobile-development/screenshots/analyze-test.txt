@@ -1,0 +1,129 @@
+﻿$ flutter analyze --fatal-infos
+
+┌─────────────────────────────────────────────────────────┐
+│ A new version of Flutter is available!                  │
+│                                                         │
+│ To update to the latest version, run "flutter upgrade". │
+└─────────────────────────────────────────────────────────┘
+Analyzing 15-week-15-secure-mobile-development...               
+No issues found! (ran in 9.1s)
+
+$ flutter test -r compact
+
+00:00 +0: loading D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart                                                                                         
+00:01 +0: loading D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart                                                                                         
+00:02 +0: loading D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart                                                                                         
+00:03 +0: loading D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart                                                                                         
+00:04 +0: loading D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart                                                                                         
+00:04 +0: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: AiService Validasi privasi input sensitif menolak input yang mengandung NIK 16 digit           
+00:04 +1: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: AiService Validasi privasi input sensitif menolak input yang mengandung NIK 16 digit           
+00:04 +1: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: ... privasi input sensitif menolak input yang mengandung nomor telepon 08... atau +62...       
+00:04 +2: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: ... privasi input sensitif menolak input yang mengandung nomor telepon 08... atau +62...       
+00:04 +2: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: AiService Validasi privasi input sensitif menolak input yang mengandung alamat email           
+00:04 +3: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: AiService Validasi privasi input sensitif menolak input yang mengandung alamat email           
+00:04 +3: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: AiService Validasi privasi input sensitif menolak kata kunci sensitif password dan alamat      
+00:04 +4: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: AiService Validasi privasi input sensitif menolak kata kunci sensitif password dan alamat      
+00:04 +4: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: AiService API Key & Secure Storage menyimpan dan membaca API key via FlutterSecureStorage      
+00:04 +5: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: AiService API Key & Secure Storage menyimpan dan membaca API key via FlutterSecureStorage      
+00:04 +5: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: AiService API Key & Secure Storage mengembalikan pesan setup jika API key kosong               
+00:04 +6: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: AiService API Key & Secure Storage mengembalikan pesan setup jika API key kosong               
+00:04 +6: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: ... Cache lokal, Rate Limit, dan Fallback memanfaatkan cache lokal untuk pertanyaan yang sama  
+00:04 +7: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: ... Cache lokal, Rate Limit, dan Fallback memanfaatkan cache lokal untuk pertanyaan yang sama  
+00:04 +7: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: ... Cache lokal, Rate Limit, dan Fallback membatasi rate limit maksimal 20 request per sesi    
+00:04 +8: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: ... Cache lokal, Rate Limit, dan Fallback membatasi rate limit maksimal 20 request per sesi    
+00:04 +8: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: ... Cache lokal, Rate Limit, dan Fallback mengembalikan fallback saat HTTP response error (500)
+00:05 +8: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: ... Cache lokal, Rate Limit, dan Fallback mengembalikan fallback saat HTTP response error (500)
+00:05 +9: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: ... Cache lokal, Rate Limit, dan Fallback mengembalikan fallback saat HTTP response error (500)
+00:05 +9: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: ... lokal, Rate Limit, dan Fallback mengembalikan fallback saat terjadi exception jaringan     
+00:05 +10: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/ai_service_test.dart: ... lokal, Rate Limit, dan Fallback mengembalikan fallback saat terjadi exception jaringan    
+00:05 +10: loading D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_push_test.dart                                                                                         
+00:05 +10: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_push_test.dart: AppRoutes.fromFcmData mengembalikan null untuk route kosong                                    
+00:05 +11: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_push_test.dart: AppRoutes.fromFcmData mengembalikan null untuk route kosong                                    
+00:05 +11: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_push_test.dart: AppRoutes.fromFcmData menambahkan slash untuk route tanpa slash                                
+00:05 +12: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_push_test.dart: AppRoutes.fromFcmData menambahkan slash untuk route tanpa slash                                
+00:05 +12: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_push_test.dart: AppRoutes.fromFcmData mempertahankan slash untuk route dengan slash                            
+00:05 +13: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_push_test.dart: AppRoutes.fromFcmData mempertahankan slash untuk route dengan slash                            
+00:05 +13: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_push_test.dart: AppRoutes.fromFcmData memproses payload route dengan id                                        
+00:05 +14: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_push_test.dart: AppRoutes.fromFcmData memproses payload route dengan id                                        
+00:05 +14: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_push_test.dart: AuthNotifier status login true saat token ada dan false setelah logout                         
+00:05 +15: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_push_test.dart: AuthNotifier status login true saat token ada dan false setelah logout                         
+00:05 +15: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_push_test.dart: friendlyApiError connection error berisi pesan terhubung                                       
+00:05 +16: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_push_test.dart: friendlyApiError connection error berisi pesan terhubung                                       
+00:05 +16: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_push_test.dart: friendlyApiError receive timeout berisi pesan timeout                                          
+00:05 +17: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_push_test.dart: friendlyApiError receive timeout berisi pesan timeout                                          
+00:06 +17: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_push_test.dart: friendlyApiError receive timeout berisi pesan timeout                                          
+00:06 +17: loading D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_test.dart                                                                                              
+00:06 +17: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_test.dart: TokenStore menyimpan, membaca, dan menghapus token                                                  
+00:06 +18: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_test.dart: TokenStore menyimpan, membaca, dan menghapus token                                                  
+00:06 +18: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_test.dart: Refresh token otomatis (Dio) 401 -> refresh -> request diulang dan berhasil                         
+00:07 +18: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_test.dart: Refresh token otomatis (Dio) 401 -> refresh -> request diulang dan berhasil                         
+00:07 +19: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/chat_screen_test.dart: ChatScreen Widget Test merender halaman chat, banner keamanan, dan empty state               
+00:07 +20: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/chat_screen_test.dart: ChatScreen Widget Test merender halaman chat, banner keamanan, dan empty state               
+00:07 +21: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/chat_screen_test.dart: ChatScreen Widget Test merender halaman chat, banner keamanan, dan empty state               
+00:07 +22: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/chat_screen_test.dart: ChatScreen Widget Test merender halaman chat, banner keamanan, dan empty state               
+00:08 +22: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/chat_screen_test.dart: ChatScreen Widget Test merender halaman chat, banner keamanan, dan empty state               
+00:08 +23: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/chat_screen_test.dart: ChatScreen Widget Test merender halaman chat, banner keamanan, dan empty state               
+00:08 +24: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_test.dart: AuthNotifier login berhasil menyimpan token dan status menjadi true                                 
+00:08 +25: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/chat_screen_test.dart: ChatScreen Widget Test mengirim pesan menampilkan indikator loading lalu streaming respons   
+00:09 +25: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/chat_screen_test.dart: ChatScreen Widget Test mengirim pesan menampilkan indikator loading lalu streaming respons   
+00:09 +26: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/chat_screen_test.dart: ChatScreen Widget Test mengirim pesan menampilkan indikator loading lalu streaming respons   
+00:09 +27: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/auth_test.dart: AuthNotifier logout menghapus token                                                                 
+00:09 +28: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/chat_screen_test.dart: ChatScreen Widget Test menampilkan AlertDialog error dan menambahkan fallback offline        
+00:09 +29: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/chat_screen_test.dart: ChatScreen Widget Test menampilkan AlertDialog error dan menambahkan fallback offline        
+00:10 +29: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/chat_screen_test.dart: ChatScreen Widget Test menampilkan AlertDialog error dan menambahkan fallback offline        
+00:10 +29: loading D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/models/user_model_test.dart                                                              
+00:10 +29: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/models/user_model_test.dart: UserModel harus merupakan subclass dari entity User                 
+00:11 +29: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/models/user_model_test.dart: UserModel harus merupakan subclass dari entity User                 
+00:11 +30: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/models/user_model_test.dart: UserModel harus merupakan subclass dari entity User                 
+00:11 +30: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/models/user_model_test.dart: UserModel fromMap mengonversi JSON map dengan benar                 
+00:11 +31: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/models/user_model_test.dart: UserModel fromMap mengonversi JSON map dengan benar                 
+00:11 +31: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/models/user_model_test.dart: UserModel toMap mengonversi UserModel menjadi Map dengan benar      
+00:11 +32: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/models/user_model_test.dart: UserModel toMap mengonversi UserModel menjadi Map dengan benar      
+00:11 +32: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/models/user_model_test.dart: UserModel fromEntity mengonversi entity User menjadi UserModel      
+00:11 +33: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/models/user_model_test.dart: UserModel fromEntity mengonversi entity User menjadi UserModel      
+00:11 +33: loading D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/repositories/auth_repository_impl_test.dart                                              
+00:11 +33: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/repositories/auth_repository_impl_test.dart: ... UserModel untuk email dan kata sandi valid      
+00:11 +34: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/repositories/auth_repository_impl_test.dart: ... UserModel untuk email dan kata sandi valid      
+00:11 +34: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/repositories/auth_repository_impl_test.dart: ... mengembalikan AuthFailure jika email tidak valid
+00:12 +34: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/repositories/auth_repository_impl_test.dart: ... mengembalikan AuthFailure jika email tidak valid
+00:12 +35: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/repositories/auth_repository_impl_test.dart: ... mengembalikan AuthFailure jika email tidak valid
+00:12 +35: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/repositories/auth_repository_impl_test.dart: ... jika kata sandi kurang dari 6 karakter          
+00:12 +36: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/repositories/auth_repository_impl_test.dart: ... jika kata sandi kurang dari 6 karakter          
+00:12 +37: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/repositories/auth_repository_impl_test.dart: ... jika kata sandi kurang dari 6 karakter          
+00:12 +37: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/repositories/auth_repository_impl_test.dart: ... token baru jika refresh token valid             
+00:13 +37: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/repositories/auth_repository_impl_test.dart: ... token baru jika refresh token valid             
+00:13 +38: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/repositories/auth_repository_impl_test.dart: ... token baru jika refresh token valid             
+00:13 +38: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/repositories/auth_repository_impl_test.dart: ... melempar Exception jika refresh token kosong    
+00:13 +39: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/auth/data/repositories/auth_repository_impl_test.dart: ... melempar Exception jika refresh token kosong    
+00:13 +39: loading D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/notes/notes_page_test.dart                                                                         
+00:13 +39: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/notes/notes_page_test.dart: ... Awal: menampilkan daftar catatan tanpa tombol hapus dan tanpa status kosong
+00:14 +39: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/notes/notes_page_test.dart: ... Awal: menampilkan daftar catatan tanpa tombol hapus dan tanpa status kosong
+00:14 +40: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/notes/notes_page_test.dart: ... Awal: menampilkan daftar catatan tanpa tombol hapus dan tanpa status kosong
+00:14 +41: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/notes/notes_page_test.dart: ... Awal: menampilkan daftar catatan tanpa tombol hapus dan tanpa status kosong
+00:14 +42: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/notes/notes_page_test.dart: ... Awal: menampilkan daftar catatan tanpa tombol hapus dan tanpa status kosong
+00:14 +43: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/notes/notes_page_test.dart: ... Awal: menampilkan daftar catatan tanpa tombol hapus dan tanpa status kosong
+00:14 +44: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/notes/notes_page_test.dart: ... Awal: menampilkan daftar catatan tanpa tombol hapus dan tanpa status kosong
+00:14 +45: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/notes/notes_page_test.dart: ... Awal: menampilkan daftar catatan tanpa tombol hapus dan tanpa status kosong
+00:15 +45: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/notes/notes_page_test.dart: ... Awal: menampilkan daftar catatan tanpa tombol hapus dan tanpa status kosong
+00:15 +46: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/notes/notes_page_test.dart: ... Awal: menampilkan daftar catatan tanpa tombol hapus dan tanpa status kosong
+00:15 +46: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/notes/notes_page_test.dart: ... Hapus: menyaring daftar lalu memulihkan semua catatan saat clear ditekan   
+00:16 +46: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/notes/notes_page_test.dart: ... Hapus: menyaring daftar lalu memulihkan semua catatan saat clear ditekan   
+00:16 +47: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/notes/notes_page_test.dart: ... Hapus: menyaring daftar lalu memulihkan semua catatan saat clear ditekan   
+00:16 +48: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/features/notes/notes_page_test.dart: ... Hapus: menyaring daftar lalu memulihkan semua catatan saat clear ditekan   
+00:16 +49: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/performance_optimization_test.dart: ... & Lifecycle NotesPage melakukan filter dan dispose controller dengan bersih 
+00:16 +50: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/performance_optimization_test.dart: ... & Lifecycle NotesPage melakukan filter dan dispose controller dengan bersih 
+00:17 +50: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/performance_optimization_test.dart: ... & Lifecycle NotesPage melakukan filter dan dispose controller dengan bersih 
+00:18 +50: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/performance_optimization_test.dart: ... & Lifecycle NotesPage melakukan filter dan dispose controller dengan bersih 
+00:18 +51: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/performance_optimization_test.dart: ... & Lifecycle NotesPage melakukan filter dan dispose controller dengan bersih 
+00:19 +51: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/performance_optimization_test.dart: ... & Lifecycle NotesPage melakukan filter dan dispose controller dengan bersih 
+00:19 +52: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/performance_optimization_test.dart: ... & Lifecycle NotesPage melakukan filter dan dispose controller dengan bersih 
+00:19 +52: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/performance_optimization_test.dart: ... ChatScreen membatalkan timer _StreamingText dengan bersih saat dispose      
+00:20 +52: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/performance_optimization_test.dart: ... ChatScreen membatalkan timer _StreamingText dengan bersih saat dispose      
+00:20 +53: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/performance_optimization_test.dart: ... ChatScreen membatalkan timer _StreamingText dengan bersih saat dispose      
+00:20 +53: loading D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/push_service_test.dart                                                                                      
+00:20 +53: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/push_service_test.dart: maskToken hanya menampilkan 12 karakter pertama                                             
+00:20 +54: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/push_service_test.dart: maskToken hanya menampilkan 12 karakter pertama                                             
+00:20 +54: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/push_service_test.dart: initFcmToken mengambil token awal dan memantau perubahan                                    
+00:20 +55: D:/244107020055-mobile-source/15-week-15-secure-mobile-development/test/push_service_test.dart: initFcmToken mengambil token awal dan memantau perubahan                                    
+00:20 +55: All tests passed!                                                                                                                                                                           
+
