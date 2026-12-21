@@ -1,0 +1,7 @@
+﻿15-week-15-secure-mobile-development/.gitignore:33:/build/	build/
+15-week-15-secure-mobile-development/.gitignore:29:.dart_tool/	.dart_tool/
+15-week-15-secure-mobile-development/.gitignore:49:	.gradle/
+.gitignore:18:android/	android/local.properties
+.gitignore:18:android/	android/key.properties
+.gitignore:18:android/	android/app/upload-keystore.jks
+.gitignore:18:android/	android/app/release.keystore

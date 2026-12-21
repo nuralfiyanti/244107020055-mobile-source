@@ -31,6 +31,25 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          cache: true
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('13-week-13-cicd-automation/android/**/*.gradle*', '13-week-13-cicd-automation/android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Cache Pub Dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: ${{ runner.os }}-pub-${{ hashFiles('13-week-13-cicd-automation/pubspec.lock', '13-week-13-cicd-automation/pubspec.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pub-
 
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed .

@@ -174,6 +174,7 @@ Versi aplikasi diatur pada `pubspec.yaml` dengan format `versi+build` (misalnya 
 | Ketidakcocokan Java `25.0.5` dengan Gradle `8.14.3` | *Runner* memakai Java `25.0.5` secara bawaan | Menambahkan `actions/setup-java@v4` dengan distribusi `temurin` versi `17` (`af0f3c7`) |
 | Versi Gradle di bawah batas minimum plugin Flutter (`9.3.1`) | `gradle-wrapper.properties` masih menggunakan versi `8.14.3` | Memperbarui Gradle *wrapper* ke `9.3.1` (`73e8756`) lalu menyelaraskannya ke `9.5.0` |
 | Versi Android Gradle Plugin (`8.11.1`) di bawah minimum Flutter (`9.1.1`) | Konfigurasi `settings.gradle.kts` dan Kotlin masih versi lama | Menaikkan AGP ke `9.1.1`, Kotlin ke `2.3.20`, dan Gradle *wrapper* ke `9.5.0` (`79af35c`) |
+| HTTP `429 Too Many Requests` dari `repo.maven.apache.org` saat `flutter build apk --release` (`settings.gradle.kts:20`) | *Runner* GitHub Actions selalu mengunduh ulang dependensi Kotlin/Gradle dari Maven Central tanpa *cache* | Menambahkan `cache: true` pada `subosito/flutter-action@v2` serta `actions/cache@v4` untuk `~/.gradle/caches`, `~/.gradle/wrapper`, dan `~/.pub-cache` di `.github/workflows/flutter-ci.yml` |
 
 Setelah *commit* `79af35c` masuk, `Flutter CI / test-and-build (pull_request)` dan `Flutter CI / test-and-build (push)` lulus seluruhnya, dan *Pull Request* #33 berhasil digabungkan ke *branch* `main`.
 
