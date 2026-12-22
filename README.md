@@ -33,7 +33,7 @@ Repositori ini merangkum arsip praktikum, automasi CI/CD, evaluasi keamanan, dan
 | 13 | CI/CD Automation with GitHub Actions | `13-week-13-cicd-automation/` | ✅ |
 | 14 | Deployment & Production Monitoring | `14-week-14-deployment-monitoring/` | ✅ |
 | 15 | Secure Mobile Development | `15-week-15-secure-mobile-development/` | ✅ |
-| 16 | Final Project Expo & Showcase | PBL / GAYAKU (60% tim, 35% individu, 5% peer) | — |
+| 16 | Final Project Expo & Showcase | PBL | — |
 
 ## Batas Cakupan
 - **Praktikum mandiri:** selesai sampai **Minggu 15** (bukti tangkapan layar dan log tersimpan di `15-week-15-secure-mobile-development/screenshots/`).
