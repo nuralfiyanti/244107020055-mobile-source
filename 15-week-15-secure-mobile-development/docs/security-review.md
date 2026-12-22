@@ -43,13 +43,13 @@ Untuk distribusi produksi di luar uji beta internal:
 
 | Pemeriksaan | Awal (Step 2) | Akhir (Sesudah Perbaikan) |
 | :--- | :--- | :--- |
-| `flutter analyze --fatal-infos` | `No issues found!` (`7.0s`) | `No issues found!` ([analyze-test.txt](../screenshots/analyze-test.txt)) |
-| `flutter test -r compact` | `+55: All tests passed!` | `+55: All tests passed!` ([analyze-test.txt](../screenshots/analyze-test.txt)) |
+| `flutter analyze --fatal-infos` | `No issues found!` (`7.0s`) | `No issues found!` ([flutter-analyze.png](../screenshots/flutter-analyze.png), [analyze-test.txt](../screenshots/analyze-test.txt)) |
+| `flutter test -r compact` | `+55: All tests passed!` | `+55: All tests passed!` ([flutter-test.png](../screenshots/flutter-test.png), [analyze-test.txt](../screenshots/analyze-test.txt)) |
 | `AndroidManifest.xml` (`SEC-001`) | Tanpa `allowBackup` / cleartext | `allowBackup="false"`, `usesCleartextTraffic="false"` |
-| `build.gradle.kts` (`SEC-002`) | Langsung `debug` signing | **Terbuka / Fallback Debug** ([apksigner-debug.txt](../screenshots/apksigner-debug.txt)) |
+| `build.gradle.kts` (`SEC-002`) | Langsung `debug` signing | **Terbuka / Fallback Debug** ([apksigner-verify.png](../screenshots/apksigner-verify.png), [apksigner-debug.txt](../screenshots/apksigner-debug.txt)) |
 | `debugPrint` FCM (`SEC-004`) | Tanpa guard `kDebugMode` | Dibungkus `if (kDebugMode)` |
-| Obfuscation & Symbols | Belum diuji | `app-release.apk` (`49.3MB`) + 3 berkas `.symbols` ([symbols-dir.txt](../screenshots/symbols-dir.txt)) |
-| Status `.gitignore` | Terabaikan | Terverifikasi ([git-check-ignore.txt](../screenshots/git-check-ignore.txt)) |
+| Obfuscation & Symbols | Belum diuji | `app-release.apk` (`49.3MB`) + 3 berkas `.symbols` ([obfuscate-build-symbols.png](../screenshots/obfuscate-build-symbols.png), [symbols-dir.txt](../screenshots/symbols-dir.txt)) |
+| Status `.gitignore` | Terabaikan | Terverifikasi ([git-check-ignore.png](../screenshots/git-check-ignore.png), [git-check-ignore.txt](../screenshots/git-check-ignore.txt)) |
 
 ---
 
