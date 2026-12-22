@@ -88,15 +88,17 @@ Evaluasi fitur AI (`AiService` & `ChatScreen`) mengidentifikasi potensi *false p
 | Verifikasi Tanda Tangan APK | `java -jar "D:\Android\sdk\build-tools\35.0.0\lib\apksigner.jar" verify --verbose --print-certs build\app\outputs\flutter-apk\app-release.apk` | `Verifies`, v2 = `true`, `Signer #1` = `C=US, O=Android, CN=Android Debug`, SHA-256 = `7a4e8de335c4b2fd359748ce8b1964f140845ca9e85fec05ede35e94017f8948`, SHA-1 = `5fbf13eb47b78d65435806e42e88cb72a1bd0054` |
 | Status `SEC-002` (Release Signing) | Evaluasi sertifikat `apksigner` | **Terbuka / Fallback Debug** (memakai `CN=Android Debug` karena `key.properties` produksi belum tersedia di lingkungan lokal) |
 
-### Bukti Pengujian & Log (`screenshots/`)
+### Bukti Tangkapan Layar & Log (`screenshots/`)
 
-| Nama Berkas di `screenshots/` | Keterangan |
+| Bukti | Gambar / Log |
 | :--- | :--- |
-| [analyze-test.txt](screenshots/analyze-test.txt) | Log nyata `flutter analyze --fatal-infos` (`No issues found!`) dan `flutter test -r compact` (`+55: All tests passed!`) |
-| [git-check-ignore.txt](screenshots/git-check-ignore.txt) | Log nyata `git check-ignore -v` untuk folder build dan berkas rahasia/keystore |
-| [symbols-dir.txt](screenshots/symbols-dir.txt) | Daftar berkas hasil `build\symbols` (`app.android-arm.symbols`, `app.android-arm64.symbols`, `app.android-x64.symbols`) dan `app-release.apk` |
-| [apksigner-debug.txt](screenshots/apksigner-debug.txt) | Output `apksigner.jar verify --verbose --print-certs` yang menunjukkan `Verifies`, v2 = `true`, dan sertifikat `CN=Android Debug` |
-| `.gitkeep` | Penanda direktori `screenshots/` |
+| **Analisis statis (`flutter analyze --fatal-infos`)** | ![Flutter Analyze](screenshots/flutter-analyze.png) |
+| **Pengujian (`flutter test -r compact`)** | ![Flutter Test](screenshots/flutter-test.png) |
+| **Verifikasi `.gitignore` (`git check-ignore -v`)** | ![Git Check Ignore](screenshots/git-check-ignore.png) |
+| **Build rilis `--obfuscate --split-debug-info=build\symbols`** | ![Build Obfuscate & Symbols](screenshots/obfuscate-build-symbols.png) |
+| **Verifikasi sertifikat APK (`apksigner`)** | ![APKSigner Verify](screenshots/apksigner-verify.png) |
+
+Log teks lengkap juga tersimpan pada [analyze-test.txt](screenshots/analyze-test.txt), [git-check-ignore.txt](screenshots/git-check-ignore.txt), [symbols-dir.txt](screenshots/symbols-dir.txt), dan [apksigner-debug.txt](screenshots/apksigner-debug.txt).
 
 ---
 
